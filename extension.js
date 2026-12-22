@@ -133,7 +133,7 @@ class TaskButton extends PanelMenu.Button {
     }
 
     _updateTitle() {
-        this._title.text = this._window?.title ?? '';
+        this._title.text = this.accessible_name = this._window?.title ?? '';
     }
 
     _updateWidth() {
