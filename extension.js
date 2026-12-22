@@ -114,7 +114,7 @@ class TaskButton extends PanelMenu.Button {
         if (!this._app)
             return;
 
-        const wmClass = this._window?.wm_class;
+        const wmClass = this._window.wm_class;
         this._icon.fallback_gicon = this._app.icon;
         this._icon.gicon = wmClass?.startsWith('chrome') ? new Gio.ThemedIcon({ name: wmClass }) : this._app.icon;
 
@@ -165,7 +165,7 @@ export default class TasksExtension extends Extension {
 
         const buttonId = `taskButton${window.get_id()}`;
         if (!Main.panel.statusArea[buttonId])
-            Main.panel.addToStatusArea(buttonId, new TaskButton(window), 99, 'left');
+            Main.panel.addToStatusArea(buttonId, new TaskButton(window), -1, 'left');
     }
 
     enable() {
