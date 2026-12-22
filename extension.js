@@ -115,7 +115,7 @@ class TaskButton extends PanelMenu.Button {
             return;
 
         const wmClass = this._window.wm_class;
-        this._icon.fallback_gicon = this._app.icon;
+        this._icon.fallback_gicon = this._app.icon ?? new Gio.ThemedIcon({ name: 'application-x-executable' });
         this._icon.gicon = wmClass?.startsWith('chrome') ? new Gio.ThemedIcon({ name: wmClass }) : this._app.icon;
 
         this.menu?.setApp(this._app);
